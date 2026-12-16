@@ -4,6 +4,7 @@ import {
   TrendingUp, GraduationCap, ArrowRight, BookMarked
 } from "lucide-react";
 import { getData } from "../../utils/storage";
+import "./StudentDashboard.css";
 
 export default function StudentDashboard({ onNavigate = () => {}, borrowedRecords = [] }) {
   const [borrowed, setBorrowed] = useState([]);
@@ -27,7 +28,7 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
     };
   }, []);
 
-  const activeBooks = (Array.isArray(borrowedRecords) ? borrowedRecords : []).filter(book => String(book.status || "Borrowed").trim().toLowerCase() !== "returned");
+  const activeBooks = borrowed.filter(book => String(book.status || "").toLowerCase() !== "returned");
   const quizCount = quizResults.length;
   const averageScore = quizCount
     ? Math.round(quizResults.reduce((sum, quiz) => sum + Number(quiz.score || 0), 0) / quizCount)
@@ -50,8 +51,8 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
   ];
 
   return (
-    <main style={{ padding: "28px", background: "#f7f8fc", minHeight: "100%", color: "#243047" }}>
-      <section style={{
+    <main className="bn-student-dashboard" style={{ padding: "28px", background: "#f7f8fc", minHeight: "100%", color: "#243047" }}>
+      <section className="bn-welcome" style={{
         padding: "34px", borderRadius: "20px", color: "white",
         background: "linear-gradient(115deg,#173e66,#326da0,#6289b5)",
         display: "flex", justifyContent: "space-between",
@@ -68,12 +69,12 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
             Read, learn, explore and grow every day.
           </p>
         </div>
-        <GraduationCap size={82} strokeWidth={1.3} />
+        <GraduationCap className="bn-welcome-art" size={82} strokeWidth={1.3} />
       </section>
 
       <h2 style={{ fontSize: "20px", margin: "28px 0 16px" }}>Your Learning Overview</h2>
 
-      <div style={{
+      <div className="bn-stats-grid" style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
         gap: "16px"
@@ -81,12 +82,12 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
         {stats.map(item => {
           const Icon = item.icon;
           return (
-            <div key={item.label} style={{
+            <div className="bn-stat-card" key={item.label} style={{
               background: "white", border: "1px solid #edf0f5",
               borderRadius: "16px", padding: "20px",
               display: "flex", alignItems: "center", gap: "14px"
             }}>
-              <div style={{
+              <div className="bn-stat-icon" style={{
                 width: "48px", height: "48px", borderRadius: "14px",
                 background: item.bg, color: item.color,
                 display: "grid", placeItems: "center"
@@ -94,8 +95,8 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
                 <Icon size={23} />
               </div>
               <div>
-                <div style={{ fontSize: "24px", fontWeight: "800" }}>{item.value}</div>
-                <div style={{ fontSize: "12px", color: "#788398" }}>{item.label}</div>
+                <div className="bn-stat-value" style={{ fontSize: "24px", fontWeight: "800" }}>{item.value}</div>
+                <div className="bn-stat-label" style={{ fontSize: "12px", color: "#788398" }}>{item.label}</div>
               </div>
             </div>
           );
@@ -104,7 +105,7 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
 
       <h2 style={{ fontSize: "20px", margin: "30px 0 16px" }}>Explore BookNest</h2>
 
-      <div style={{
+      <div className="bn-modules-grid" style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))",
         gap: "18px"
@@ -113,6 +114,7 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
           const Icon = item.icon;
           return (
             <button
+              className="bn-module-card"
               key={item.title}
               type="button"
               onClick={() => onNavigate(item.action)}
@@ -158,7 +160,6 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
     </main>
   );
 }
-
 
 
 

@@ -1,0 +1,90 @@
+/* BookNest responsive student dashboard */
+.bn-student-dashboard {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.bn-student-dashboard * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .bn-student-dashboard {
+    padding: 18px !important;
+  }
+
+  .bn-student-dashboard .bn-welcome {
+    padding: 24px !important;
+    border-radius: 17px !important;
+  }
+
+  .bn-student-dashboard .bn-welcome h1 {
+    font-size: 23px !important;
+  }
+
+  .bn-student-dashboard .bn-welcome-art {
+    width: 55px;
+    height: 55px;
+  }
+
+  .bn-student-dashboard .bn-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  .bn-student-dashboard .bn-stat-card {
+    padding: 13px !important;
+    gap: 9px !important;
+  }
+
+  .bn-student-dashboard .bn-stat-icon {
+    width: 39px !important;
+    height: 39px !important;
+    flex-shrink: 0;
+  }
+
+  .bn-student-dashboard .bn-stat-value {
+    font-size: 21px !important;
+  }
+
+  .bn-student-dashboard .bn-modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .bn-student-dashboard .bn-module-card {
+    padding: 15px !important;
+    min-width: 0;
+  }
+
+  .bn-student-dashboard .bn-module-card p {
+    min-height: 0 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .bn-student-dashboard {
+    padding: 13px !important;
+  }
+
+  .bn-student-dashboard .bn-welcome h1 {
+    font-size: 20px !important;
+  }
+
+  .bn-student-dashboard .bn-stats-grid {
+    gap: 8px !important;
+  }
+
+  .bn-student-dashboard .bn-stat-card {
+    padding: 10px !important;
+  }
+
+  .bn-student-dashboard .bn-stat-label {
+    font-size: 10px !important;
+  }
+
+  .bn-student-dashboard .bn-modules-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
