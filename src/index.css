@@ -109,3 +109,65 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* BookNest Mobile Responsive Fix */
+@media (max-width: 768px) {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-size: 15px;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  main, section, .dashboard, .container {
+    max-width: 100%;
+  }
+
+  .dashboard,
+  .stats-grid,
+  .stats-container,
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card, .stat-card {
+    min-width: 0;
+    padding: 14px;
+  }
+
+  button {
+    min-height: 42px;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard,
+  .stats-grid,
+  .stats-container,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
