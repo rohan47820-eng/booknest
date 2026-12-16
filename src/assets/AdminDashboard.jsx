@@ -810,6 +810,68 @@ const menu = [
           color: #ffffff !important;
           border: 1px solid #64748b !important;
         }
+
+        /* BookNest responsive mobile layout */
+        @media (max-width: 700px) {
+          .admin-layout {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+          }
+          .admin-sidebar {
+            flex: 0 0 58px !important;
+            width: 58px !important;
+            min-width: 58px !important;
+            padding: 14px 5px !important;
+          }
+          .admin-main {
+            flex: 1 1 0 !important;
+            width: 0 !important;
+            max-width: calc(100% - 58px) !important;
+            min-width: 0 !important;
+            padding: 14px 9px !important;
+            overflow-x: hidden !important;
+          }
+          .admin-header {
+            flex-wrap: wrap !important;
+            gap: 9px !important;
+          }
+          .admin-header h1 { font-size: 18px !important; }
+          .admin-welcome { padding: 16px !important; }
+          .admin-welcome h2 { font-size: 19px !important; }
+          .admin-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 9px !important;
+          }
+          .admin-stat-card {
+            min-width: 0 !important;
+            padding: 11px !important;
+          }
+          .admin-stat-card * { overflow-wrap: anywhere; }
+          .admin-content-card,
+          .admin-page-placeholder,
+          .admin-card {
+            min-width: 0 !important;
+            max-width: 100% !important;
+          }
+          .admin-content-card { overflow-x: auto !important; }
+          .admin-table { min-width: 550px !important }
+          .admin-content-heading {
+            flex-wrap: wrap !important;
+            gap: 9px !important;
+          }
+          .admin-main img,
+          .admin-main canvas { max-width: 100%; }
+        }
+        @media (max-width: 420px) {
+          .admin-main { padding: 10px 7px !important; }
+          .admin-stats { gap: 7px !important; }
+          .admin-stat-card { padding: 9px !important; }
+          .admin-header h1 { font-size: 16px !important; }
+          .admin-welcome h2 { font-size: 17px !important; }
+        }
+
 `}</style>
 
       <aside className="admin-sidebar">

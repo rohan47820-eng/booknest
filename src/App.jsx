@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Login from "./Login";
 import RoleSelect from "./RoleSelect";
 import AdminDashboard from "./assets/AdminDashboard";
@@ -1040,6 +1040,48 @@ const filteredBooks = useMemo(() => {
           padding: 6px 12px;
           border-radius: 6px;
           cursor: pointer;
+        }
+        /* BookNest mobile layout correction */
+        @media (max-width: 750px) {
+          .bn-app {
+            width: 100% !important;
+            max-width: 100vw !important;
+            min-width: 0 !important;
+            overflow-x: hidden !important;
+          }
+          .bn-sidebar {
+            flex: 0 0 58px !important;
+            width: 58px !important;
+            min-width: 58px !important;
+            padding: 14px 5px !important;
+          }
+          .bn-main {
+            flex: 1 1 0 !important;
+            width: 0 !important;
+            max-width: calc(100% - 58px) !important;
+            min-width: 0 !important;
+            padding: 14px 9px !important;
+            overflow-x: hidden !important;
+          }
+          .logged-in-bar {
+            position: relative !important;
+            top: auto !important;
+            right: auto !important;
+            width: fit-content !important;
+            max-width: calc(100vw - 58px) !important;
+            margin-left: auto !important;
+            padding: 6px 9px !important;
+            gap: 7px !important;
+            font-size: 10px !important;
+          }
+          .logged-in-bar button {
+            padding: 5px 7px !important;
+            font-size: 10px !important;
+          }
+        }
+        @media (max-width: 420px) {
+          .bn-main { padding: 10px 7px !important; }
+          .bn-sidebar { padding: 12px 4px !important; }
         }
               .bn-app.student-dark-theme { background:#0f172a !important; color:#e2e8f0 !important; }
         .student-dark-theme .bn-main { background:#0f172a !important; color:#e2e8f0 !important; }
