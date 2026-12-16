@@ -1,0 +1,95 @@
+﻿===== MONTHLY BORROWING TRENDS =====
+1836: 
+1837:             <div style={cardStyle}>
+1838:               <h3 style={{ margin: "0 0 5px", color: "#172554" }}>
+1839:                 Monthly Borrowing Trends
+1840:               </h3>
+1841:               <p style={{ color: "#64748b", fontSize: "12px", margin: "0 0 22px" }}>
+1842:                 Borrowed books compared with returned books Ãƒâ€šÃ‚Â· Last 6 months
+1843:               </p>
+1844: 
+1845:               <div style={{ display: "flex", gap: "18px", marginBottom: "18px", fontSize: "12px" }}>
+1846:                 <span><span style={{ color: "#2563eb" }}>{"\u25CF"}</span> Borrowed</span>
+1847:                 <span><span style={{ color: "#16a34a" }}>{"\u25CF"}</span> Returned</span>
+1848:               </div>
+1849: 
+1850:               {monthlyData.map((item, index) => (
+1851:                 <div key={item.key} style={{ marginBottom: "17px" }}>
+1852:                   <div style={{
+1853:                     display: "flex",
+1854:                     justifyContent: "space-between",
+1855:                     fontSize: "12px",
+1856:                     marginBottom: "7px",
+1857:                     color: "#475569"
+1858:                   }}>
+1859:                     <strong>{item.label}</strong>
+1860:                     <span>{item.borrowed} borrowed {"\u00B7"} {item.returned} returned</span>
+1861:                   </div>
+1862:                   <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+1863:                     <div style={{ background: "#eef2f8", height: "9px", borderRadius: "20px" }}>
+1864:                       <div style={barStyle(item.borrowed, maxMonthly, "#2563eb")} />
+1865:                     </div>
+1866:                     <div style={{ background: "#eef2f8", height: "9px", borderRadius: "20px" }}>
+1867:                       <div style={barStyle(item.returned, maxMonthly, "#16a34a")} />
+1868:                     </div>
+1869:                   </div>
+1870:                 </div>
+1871:               ))}
+1872: 
+1873:               {totalCount === 0 && (
+1874:                 <p style={{ color: "#94a3b8", textAlign: "center" }}>
+1875:                   No borrowing activity recorded yet.
+1876:                 </p>
+1877:               )}
+1878:             </div>
+1879: 
+===== BORROWING STATUS ANALYSIS =====
+1880:             <div style={cardStyle}>
+1881:               <h3 style={{ margin: "0 0 5px", color: "#172554" }}>
+1882:                 Borrowing Status Analysis
+1883:               </h3>
+1884:               <p style={{ color: "#64748b", fontSize: "12px", margin: "0 0 24px" }}>
+1885:                 Current distribution of library borrowing records
+1886:               </p>
+1887: 
+1888:               {statusData.map((item, index) => (
+1889:                 <div key={index} style={{ marginBottom: "25px" }}>
+1890:                   <div style={{
+1891:                     display: "flex",
+1892:                     justifyContent: "space-between",
+1893:                     marginBottom: "9px",
+1894:                     fontSize: "13px"
+1895:                   }}>
+1896:                     <strong style={{ color: "#334155" }}>{item.label}</strong>
+1897:                     <strong style={{ color: item.color }}>{item.value}</strong>
+1898:                   </div>
+1899:                   <div style={{
+1900:                     height: "13px",
+1901:                     borderRadius: "20px",
+1902:                     background: "#eef2f8",
+1903:                     overflow: "hidden"
+1904:                   }}>
+1905:                     <div style={{
+1906:                       ...barStyle(item.value, maxStatus, item.color),
+1907:                       height: "13px"
+1908:                     }} />
+1909:                   </div>
+1910:                 </div>
+1911:               ))}
+1912: 
+1913:               <div style={{
+1914:                 background: "#f1f5f9",
+1915:                 borderRadius: "12px",
+1916:                 padding: "14px",
+1917:                 marginTop: "25px"
+1918:               }}>
+1919:                 <div style={{ color: "#64748b", fontSize: "12px" }}>
+1920:                   Total borrowing records
+1921:                 </div>
+1922:                 <strong style={{ fontSize: "24px", color: "#172554" }}>
+1923:                   {totalCount}
+1924:                 </strong>
+1925:               </div>
+1926:             </div>
+1927:           </div>
+1928: 

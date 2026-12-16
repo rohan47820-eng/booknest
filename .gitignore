@@ -1,0 +1,34 @@
+﻿# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite cache
+.vite/
+
+# Logs
+*.log
+
+# Backup folders
+BookNest_Kannada_Backups/
+BookNest_TextFix_Backups/
+Kannada_Quiz_Backups/
+src-backup/
+
+# Backup files
+*backup*
+*Backup*
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Exclude old backup versions
+src/*before*
+src/**/*before*
+src/*backup*
+src/**/*backup*
+src/**/*broken*
+src/**/*error*

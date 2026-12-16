@@ -1,0 +1,163 @@
+﻿const handleExportAnalytics = () => {
+  try {
+    const records = JSON.parse(
+      localStorage.getItem("booknest-borrowed") || "[]"
+    );
+
+    const books = JSON.parse(
+      localStorage.getItem("booknest-books") || "[]"
+    );
+
+    const issuedRecords = records.filter(
+      r => r.status === "Borrowed"
+    );
+
+    const returnedRecords = records.filter(
+      r => r.status === "Returned"
+    );
+
+    const overdueRecords = issuedRecords.filter(r =>
+      r.dueDate && new Date(r.dueDate) < new Date()
+    );
+
+    const summary = [
+      ["BOOKNEST LIBRARY ANALYTICS REPORT"],
+      ["Generated On", new Date().toLocaleString()],
+      [],
+      ["Metric", "Value"],
+      ["Total Books", books.length],
+      ["Total Borrowing Records", records.length],
+      ["Currently Issued", issuedRecords.length],
+      ["Books Returned", returnedRecords.length],
+      ["Overdue Books", overdueRecords.length]
+    ];
+
+    const monthlyData = {};
+
+    records.forEach(record => {
+      if (!record.issueDate) return;
+
+      const date = new Date(record.issueDate);
+      if (isNaN(date.getTime())) return;
+
+      const month = date.toLocaleString("en-IN", {
+        month: "long",
+        year: "numeric"
+      });
+
+      if (!monthlyData[month]) {
+        monthlyData[month] = {
+          Month: month,
+          Borrowed: 0,
+          Returned: 0
+        };
+      }
+
+      monthlyData[month].Borrowed++;
+
+      if (record.status === "Returned") {
+        monthlyData[month].Returned++;
+      }
+    });
+
+    const popularity = {};
+
+    records.forEach(record => {
+      const title = record.title || "Unknown Book";
+
+      if (!popularity[title]) {
+        popularity[title] = {
+          "Book Title": title,
+          Author: record.author || "N/A",
+          "Times Borrowed": 0
+        };
+      }
+
+      popularity[title]["Times Borrowed"]++;
+    });
+
+    const categoryData = {};
+
+    records.forEach(record => {
+      const category = record.category || "Uncategorized";
+
+      if (!categoryData[category]) {
+        categoryData[category] = {
+          Category: category,
+          "Total Borrowings": 0,
+          "Currently Issued": 0,
+          Returned: 0
+        };
+      }
+
+      categoryData[category]["Total Borrowings"]++;
+
+      if (record.status === "Borrowed") {
+        categoryData[category]["Currently Issued"]++;
+      }
+
+      if (record.status === "Returned") {
+        categoryData[category].Returned++;
+      }
+    });
+
+    const borrowingDetails = records.map(record => ({
+      "Transaction ID": record.id || "",
+      "Book ID": record.bookId || "",
+      "Book Title": record.title || "",
+      "Student Name": record.studentName || "",
+      USN: record.usn || "",
+      "Issue Date": record.issueDate || "",
+      "Due Date": record.dueDate || "",
+      "Return Date": record.returnDate || "",
+      Status: record.status || "",
+      "Fine Amount": record.fineAmount || 0
+    }));
+
+    const workbook = XLSX.utils.book_new();
+
+    const summarySheet = XLSX.utils.aoa_to_sheet(summary);
+    XLSX.utils.book_append_sheet(
+      workbook, summarySheet, "Library Summary"
+    );
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      XLSX.utils.json_to_sheet(Object.values(monthlyData)),
+      "Monthly Trends"
+    );
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      XLSX.utils.json_to_sheet(
+        Object.values(popularity).sort(
+          (a, b) => b["Times Borrowed"] - a["Times Borrowed"]
+        )
+      ),
+      "Popular Books"
+    );
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      XLSX.utils.json_to_sheet(Object.values(categoryData)),
+      "Category Analysis"
+    );
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      XLSX.utils.json_to_sheet(borrowingDetails),
+      "Borrowing Records"
+    );
+
+    XLSX.writeFile(
+      workbook,
+      "BookNest_Library_Analytics.xlsx"
+    );
+
+    alert("Library Analytics Excel exported successfully!");
+
+  } catch (error) {
+    console.error("Analytics Export Error:", error);
+    alert("Unable to export analytics. Check console.");
+  }
+};
