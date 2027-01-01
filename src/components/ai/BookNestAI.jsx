@@ -31,7 +31,24 @@ export default function BookNestAI() {
         })
       });
 
-      const data = await response.json();
+      const responseText = await response.text();
+      let data;
+
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        throw new Error(
+          `Server returned an invalid response (HTTP ${response.status}).`
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || `AI request failed (HTTP ${response.status}).`);
+      }
+
+      if (!data.reply) {
+        throw new Error(data.error || "Gemini returned an empty reply.");
+      }
       if (!response.ok) throw new Error(data.error || "AI request failed.");
 
       setMessages(prev => [
@@ -139,3 +156,4 @@ export default function BookNestAI() {
     </>
   );
 }
+

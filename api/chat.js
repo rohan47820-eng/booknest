@@ -6,19 +6,43 @@
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ error: "Gemini API key is not configured." });
+    return res.status(500).json({
+      error: "Gemini API key is not configured in Vercel."
+    });
   }
 
   try {
     const messages = req.body?.messages;
 
     if (!Array.isArray(messages) || messages.length === 0) {
-      return res.status(400).json({ error: "Please enter a question." });
+      return res.status(400).json({
+        error: "Please enter a question."
+      });
     }
 
-    const contents = messages.slice(-12).map(message => ({
+    const history = messages
+      .filter(message =>
+        ["user", "assistant"].includes(message.role) &&
+        String(message.content || "").trim()
+      )
+      .slice(-12);
+
+    // Do not send the initial welcome message as model history.
+    if (history[0]?.role === "assistant") {
+      history.shift();
+    }
+
+    if (!history.length || history[history.length - 1].role !== "user") {
+      return res.status(400).json({
+        error: "Please enter a new question."
+      });
+    }
+
+    const contents = history.map(message => ({
       role: message.role === "assistant" ? "model" : "user",
-      parts: [{ text: String(message.content || "").slice(0, 4000) }]
+      parts: [{
+        text: String(message.content).slice(0, 4000)
+      }]
     }));
 
     const response = await fetch(
@@ -43,10 +67,27 @@
       }
     );
 
-    const result = await response.json();
+    const responseText = await response.text();
+    let result = {};
+
+    try {
+      result = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      console.error("Gemini returned invalid JSON:", response.status);
+      return res.status(502).json({
+        error: "Gemini returned an invalid response. Please try again."
+      });
+    }
 
     if (!response.ok) {
-      console.error("Gemini API error:", result.error?.message || response.status);
+      console.error("Gemini API error:", response.status, result.error);
+
+      if (response.status === 429) {
+        return res.status(429).json({
+          error: "BookNest AI usage limit reached. Please try again later."
+        });
+      }
+
       return res.status(response.status).json({
         error: result.error?.message || "Gemini service error."
       });
@@ -58,13 +99,18 @@
       .trim();
 
     if (!reply) {
-      return res.status(502).json({ error: "Gemini returned an empty response." });
+      return res.status(502).json({
+        error: "Gemini returned an empty response. Please try again."
+      });
     }
 
     return res.status(200).json({ reply });
 
   } catch (error) {
     console.error("BookNest AI error:", error);
-    return res.status(500).json({ error: "Unable to connect to Gemini AI." });
+
+    return res.status(500).json({
+      error: "Unable to connect to Gemini AI. Please try again."
+    });
   }
 };
