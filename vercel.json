@@ -1,11 +1,12 @@
 ﻿{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/book/(.*)",
+      "source": "/book/:id",
       "destination": "/"
     },
     {
-      "source": "/textbook/(.*)",
+      "source": "/textbook/:id",
       "destination": "/"
     }
   ]
