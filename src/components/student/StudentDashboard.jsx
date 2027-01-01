@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { getData } from "../../utils/storage";
 import "./StudentDashboard.css";
+import BookNestAI from "../ai/BookNestAI";
 
 export default function StudentDashboard({ onNavigate = () => {}, borrowedRecords = [] }) {
   const [borrowed, setBorrowed] = useState([]);
@@ -157,9 +158,12 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
           </p>
         </div>
       </section>
+          <BookNestAI />
     </main>
   );
 }
+
+
 
 
 
