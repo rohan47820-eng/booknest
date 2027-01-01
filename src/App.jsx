@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import Login from "./Login";
+import TextbookPage from "./components/student/TextbookPage";
 import RoleSelect from "./RoleSelect";
 import AdminDashboard from "./assets/AdminDashboard";
 import StudentDashboard from "./components/student/StudentDashboard";
@@ -1166,7 +1167,7 @@ const filteredBooks = useMemo(() => {
               onClick={toggleStudentTheme}
               style={{padding:"10px 14px",borderRadius:"9px",border:"1px solid #cbd5e1",cursor:"pointer",fontWeight:600}}
             >
-              {studentTheme === "dark" ? "☀ Light Mode" : "🌙 Dark Mode"}
+              {studentTheme === "dark" ? "â˜€ Light Mode" : "ðŸŒ™ Dark Mode"}
             </button>
             <div className="bn-profile-icon">
               <User size={20} />
@@ -1192,7 +1193,7 @@ const filteredBooks = useMemo(() => {
             `}</style>
 
             <div className="bn-student-dashboard">
-              <StudentDashboard borrowedRecords={borrowed}
+              <StudentDashboard borrowedRecords={borrowed} onBookClick={(book) => { setActivePage("Home"); setSearch(book.title); setSelectedCategory("All"); }}
                 onNavigate={(destination) => {
                   const pages = {
                     books: "Home",
@@ -1319,7 +1320,7 @@ const filteredBooks = useMemo(() => {
         <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "750px" }}>
           <thead>
             <tr style={{ textAlign: "left", background: "#f1f5f1" }}>
-              {["Book", "Student", "Issue Date", "Due Date", "Status", "Fine (₹)", "Action"].map(label => (
+              {["Book", "Student", "Issue Date", "Due Date", "Status", "Fine (â‚¹)", "Action"].map(label => (
                 <th key={label} style={{ padding: "13px", borderBottom: "1px solid #dfe7dc" }}>{label}</th>
               ))}
             </tr>
@@ -1349,7 +1350,7 @@ const filteredBooks = useMemo(() => {
                   <td style={{ padding: "13px", borderBottom: "1px solid #edf0ed", color: isOverdue ? "#d94b5c" : "#39734b" }}>
                     {record.status === "Returned" ? "Returned" : isOverdue ? "Overdue" : "Borrowed"}
                   </td>
-                  <td style={{ padding: "13px", borderBottom: "1px solid #edf0ed" }}>₹{getStudentFine(record)}</td>
+                  <td style={{ padding: "13px", borderBottom: "1px solid #edf0ed" }}>â‚¹{getStudentFine(record)}</td>
                   <td style={{ padding: "13px", borderBottom: "1px solid #edf0ed" }}>
                     {String(record.status || "Borrowed").toLowerCase() !== "returned" ? (
                       <button
@@ -1529,7 +1530,7 @@ const filteredBooks = useMemo(() => {
                         color: isBorrowed ? "#a52b35" : "#247447",
                         background: isBorrowed ? "#fde8e9" : "#e5f5eb"
                       }}>
-                        {isBorrowed ? "● Borrowed" : "● Available"}
+                        {isBorrowed ? "â— Borrowed" : "â— Available"}
                       </span>
 
                       <div className="bn-book-meta">
@@ -1684,6 +1685,17 @@ export default function App() {
     localStorage.setItem("booknest-books", JSON.stringify(books));
   }, [books]);
 
+  const textbookMatch = window.location.pathname.match(/^\/textbook\/([^/]+)\/?$/);
+  const bookMatch = window.location.pathname.match(/^\/book\/([^/]+)\/?$/);
+
+  if (bookMatch) {
+    return <TextbookPage id={decodeURIComponent(bookMatch[1])} mode="book" />;
+  }
+
+  if (textbookMatch) {
+    return <TextbookPage id={decodeURIComponent(textbookMatch[1])} />;
+  }
+
   if (!selectedRole) {
     return <RoleSelect onSelect={setSelectedRole} />;
   }
@@ -1729,6 +1741,9 @@ export default function App() {
     </>
   );
 }
+
+
+
 
 
 

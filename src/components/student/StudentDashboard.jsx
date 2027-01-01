@@ -7,7 +7,7 @@ import { getData } from "../../utils/storage";
 import "./StudentDashboard.css";
 import BookNestAI from "../ai/BookNestAI";
 
-export default function StudentDashboard({ onNavigate = () => {}, borrowedRecords = [] }) {
+export default function StudentDashboard({ onNavigate = () => {}, onBookClick = () => {}, borrowedRecords = [] }) {
   const [borrowed, setBorrowed] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [quizResults, setQuizResults] = useState([]);
@@ -158,10 +158,11 @@ export default function StudentDashboard({ onNavigate = () => {}, borrowedRecord
           </p>
         </div>
       </section>
-          <BookNestAI />
+          <BookNestAI onBookClick={onBookClick} />
     </main>
   );
 }
+
 
 
 

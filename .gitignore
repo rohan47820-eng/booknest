@@ -32,3 +32,8 @@ src/*backup*
 src/**/*backup*
 src/**/*broken*
 src/**/*error*
+
+# Environment variables and private credentials
+.env
+.env.*
+!.env.example
