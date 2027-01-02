@@ -6,11 +6,13 @@ import {
 import { getData } from "../../utils/storage";
 import "./StudentDashboard.css";
 import BookNestAI from "../ai/BookNestAI";
+import StudentQRTextbooks from "./StudentQRTextbooks";
 
 export default function StudentDashboard({ onNavigate = () => {}, onBookClick = () => {}, borrowedRecords = [] }) {
   const [borrowed, setBorrowed] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [quizResults, setQuizResults] = useState([]);
+  const [showQrTextbooks, setShowQrTextbooks] = useState(false);
 
   useEffect(() => {
     const loadData = () => {
@@ -48,8 +50,13 @@ export default function StudentDashboard({ onNavigate = () => {}, onBookClick = 
     { title: "Educational Videos", description: "Learn through subject-wise videos.", icon: Video, color: "#8b62c5", bg: "#f3eaff", action: "videos" },
     { title: "Online Quizzes", description: "Test your knowledge and skills.", icon: Brain, color: "#159b83", bg: "#e5f8f2", action: "quizzes" },
     { title: "My Favourites", description: "Access your saved books.", icon: Heart, color: "#dc5474", bg: "#fff0f3", action: "favorites" },
-    { title: "My Borrowed Books", description: "Check your issued books and due dates.", icon: BookMarked, color: "#bd8b28", bg: "#fff7df", action: "borrowed" }
+    { title: "My Borrowed Books", description: "Check your issued books and due dates.", icon: BookMarked, color: "#bd8b28", bg: "#fff7df", action: "borrowed" },
+    { title: "QR Textbooks", description: "Find all uploaded textbooks and scan their QR codes.", icon: FileText, color: "#159b83", bg: "#e5f8f2", action: "qr-textbooks" }
   ];
+
+  if (showQrTextbooks) {
+    return <StudentQRTextbooks onBack={() => setShowQrTextbooks(false)} />;
+  }
 
   return (
     <main className="bn-student-dashboard" style={{ padding: "28px", background: "#f7f8fc", minHeight: "100%", color: "#243047" }}>
@@ -118,7 +125,7 @@ export default function StudentDashboard({ onNavigate = () => {}, onBookClick = 
               className="bn-module-card"
               key={item.title}
               type="button"
-              onClick={() => onNavigate(item.action)}
+              onClick={() => item.action === "qr-textbooks" ? setShowQrTextbooks(true) : onNavigate(item.action)}
               style={{
                 background: "white", border: "1px solid #edf0f5",
                 borderRadius: "17px", padding: "22px",
@@ -162,6 +169,7 @@ export default function StudentDashboard({ onNavigate = () => {}, onBookClick = 
     </main>
   );
 }
+
 
 
 
